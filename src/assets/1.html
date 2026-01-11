@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>龙泉农商银行 - 绩效系统登录</title>
+    <link rel="stylesheet" href="https://unpkg.com/element-plus/dist/index.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+        }
+        
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* 使用图一的蓝绿色渐变背景 */
+            background: linear-gradient(135deg, #1a6b7a 0%, #4bb3a9 50%, #1a6b7a 100%);
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* 背景装饰元素 */
+        .bg-decoration {
+            position: absolute;
+            opacity: 0.1;
+        }
+        
+        .bg-circle1 {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #ffffff, transparent 70%);
+            top: -150px;
+            right: -150px;
+        }
+        
+        .bg-circle2 {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #ffffff, transparent 70%);
+            bottom: -100px;
+            left: -100px;
+        }
+        
+        /* 登录容器 */
+        .login-container {
+            width: 100%;
+            max-width: 1000px;
+            min-height: 600px;
+            background-color: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            display: flex;
+            overflow: hidden;
+            z-index: 10;
+        }
+        
+        /* 左侧信息区域 */
+        .login-left {
+            flex: 1;
+            background: linear-gradient(135deg, #1a6b7a 0%, #4bb3a9 100%);
+            padding: 40px;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .bank-logo {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 30px;
+        }
+        
+        .bank-title {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .bank-subtitle {
+            font-size: 16px;
+            opacity: 0.9;
+            margin-bottom: 5px;
+        }
+        
+        .bank-slogan {
+            font-size: 20px;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+        
+        .dragon-container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+        
+        .dragon-placeholder {
+            width: 200px;
+            height: 200px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 16px;
+        }
+        
+        /* 右侧登录区域 */
+        .login-right {
+            flex: 1;
+            padding: 50px 40px;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .login-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+        
+        .right-slogan {
+            font-size: 18px;
+            font-weight: bold;
+            color: #1a6b7a;
+        }
+        
+        .system-title {
+            font-size: 32px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 50px;
+            text-align: center;
+        }
+        
+        .login-form {
+            flex: 1;
+        }
+        
+        .form-group {
+            margin-bottom: 30px;
+        }
+        
+        .form-label {
+            display: block;
+            font-size: 16px;
+            color: #555;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .el-input {
+            width: 100%;
+        }
+        
+        .el-input__inner {
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            padding: 12px 15px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        
+        .el-input__inner:focus {
+            border-color: #1a6b7a;
+            box-shadow: 0 0 0 2px rgba(26, 107, 122, 0.2);
+        }
+        
+        .login-btn {
+            width: 100%;
+            background: linear-gradient(to right, #1a6b7a, #4bb3a9);
+            border: none;
+            color: white;
+            padding: 15px;
+            font-size: 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+        
+        .login-btn:hover {
+            background: linear-gradient(to right, #155a68, #3a9c92);
+            box-shadow: 0 5px 15px rgba(26, 107, 122, 0.3);
+        }
+        
+        .footer-info {
+            margin-top: 30px;
+            text-align: center;
+            color: #999;
+            font-size: 14px;
+        }
+        
+        .footer-line {
+            height: 1px;
+            background-color: #eee;
+            margin: 20px 0;
+        }
+        
+        .tips {
+            color: #1a6b7a;
+            font-size: 16px;
+            text-align: center;
+            margin-top: 20px;
+            font-weight: 500;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .login-container {
+                flex-direction: column;
+                max-width: 500px;
+            }
+            
+            .login-left {
+                padding: 30px;
+            }
+            
+            .dragon-placeholder {
+                width: 150px;
+                height: 150px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .login-container {
+                border-radius: 10px;
+            }
+            
+            .login-left, .login-right {
+                padding: 20px;
+            }
+            
+            .system-title {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 背景装饰元素 -->
+    <div class="bg-decoration bg-circle1"></div>
+    <div class="bg-decoration bg-circle2"></div>
+    
+    <!-- 登录主容器 -->
+    <div class="login-container">
+        <!-- 左侧区域 -->
+        <div class="login-left">
+            <div class="bank-logo">
+                <div class="bank-title">浙江农信</div>
+                <div class="bank-title">龙泉农商银行</div>
+                <div class="bank-subtitle">LONGQUAN RURAL COMMERCIAL BANK</div>
+                <div class="bank-subtitle">知心银行</div>
+            </div>
+            
+            <div class="bank-slogan">知你我 见真心</div>
+            
+            <div class="dragon-container">
+                <div class="dragon-placeholder">
+                    <!-- 此处实际应为图一的卡通龙形象 -->
+                    <img style="width: 65%;height: 80%;" src="./3.png">
+                </div>
+            </div>
+        </div>
+        
+        <!-- 右侧区域 -->
+        <div class="login-right">
+            <div class="login-header">
+                <div class="right-slogan">知你我 见真心</div>
+            </div>
+            
+            <h1 class="system-title">绩效系统</h1>
+            
+            <div class="login-form">
+                <div class="form-group">
+                    <label class="form-label">用户名</label>
+                    <div class="el-input">
+                        <input type="text" class="el-input__inner" placeholder="请输入用户名">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">密码</label>
+                    <div class="el-input">
+                        <input type="password" class="el-input__inner" placeholder="请输入密码">
+                    </div>
+                </div>
+                
+                <button class="login-btn">登录</button>
+                
+                <div class="tips">请使用分配的绩效系统账号登录</div>
+                
+                <div class="footer-line"></div>
+                
+                <div class="footer-info">
+                    <p>© 2023 龙泉农商银行 版权所有</p>
+                    <p>如有问题，请联系信息科技部</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script src="https://unpkg.com/element-plus/dist/index.full.js"></script>
+    <script>
+        const { createApp } = Vue;
+        
+        createApp({
+            data() {
+                return {
+                    username: '',
+                    password: ''
+                };
+            },
+            methods: {
+                handleLogin() {
+                    if (!this.username || !this.password) {
+                        this.$message.error('请输入用户名和密码');
+                        return;
+                    }
+                    
+                    this.$message.success('登录中，请稍候...');
+                    // 这里实际应调用登录接口
+                    setTimeout(() => {
+                        this.$message.success('登录成功，正在跳转...');
+                        // 实际开发中应跳转到系统首页
+                    }, 1000);
+                }
+            },
+            mounted() {
+                // 为登录按钮绑定点击事件
+                document.querySelector('.login-btn').addEventListener('click', this.handleLogin);
+                
+                // 为输入框绑定回车事件
+                const inputs = document.querySelectorAll('.el-input__inner');
+                inputs.forEach(input => {
+                    input.addEventListener('keypress', (e) => {
+                        if (e.key === 'Enter') {
+                            this.handleLogin();
+                        }
+                    });
+                });
+            }
+        }).use(ElementPlus).mount('body');
+    </script>
+</body>
+</html>

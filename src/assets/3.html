@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>龙泉农商银行 - 绩效系统登录</title>
+    <link rel="stylesheet" href="https://unpkg.com/element-plus/dist/index.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+        }
+        
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* 深色背景，突出青蓝色龙形象 */
+            background: #0d1a26;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* 星空背景效果 */
+        .stars {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+        
+        .star {
+            position: absolute;
+            background-color: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+        
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+        
+        /* 背景装饰元素 - 调整为与龙形象协调的青蓝色系 */
+        .bg-decoration {
+            position: absolute;
+            opacity: 0.1;
+        }
+        
+        .bg-circle1 {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #5BC2C7, transparent 70%);
+            top: -150px;
+            right: -150px;
+        }
+        
+        .bg-circle2 {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #5BC2C7, transparent 70%);
+            bottom: -100px;
+            left: -100px;
+        }
+        
+        /* 登录容器 */
+        .login-container {
+            width: 100%;
+            max-width: 1000px;
+            min-height: 600px;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+            display: flex;
+            overflow: hidden;
+            z-index: 10;
+            position: relative;
+        }
+        
+        /* 左侧信息区域 - 使用青蓝色系渐变 */
+        .login-left {
+            flex: 1;
+            background: linear-gradient(135deg, #1a4b5e 0%, #2a7b8e 50%, #3ca5b8 100%);
+            padding: 40px;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* 左侧装饰元素 */
+        .left-decoration {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(91, 194, 199, 0.2), transparent 70%);
+            right: -100px;
+            bottom: -100px;
+        }
+        
+        .bank-logo {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .bank-title {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .bank-subtitle {
+            font-size: 16px;
+            opacity: 0.9;
+            margin-bottom: 5px;
+        }
+        
+        .bank-slogan {
+            font-size: 20px;
+            font-weight: bold;
+            margin-top: 20px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .dragon-container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+        
+        .dragon-placeholder {
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #5BC2C7, #3a9c92);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 16px;
+            position: relative;
+            z-index: 2;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            border: 8px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .dragon-placeholder::after {
+            content: "🐉";
+            font-size: 80px;
+            position: absolute;
+        }
+        
+        .dragon-text {
+            position: absolute;
+            bottom: 20px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+            z-index: 2;
+        }
+        
+        /* 右侧登录区域 */
+        .login-right {
+            flex: 1;
+            padding: 50px 40px;
+            display: flex;
+            flex-direction: column;
+            background-color: white;
+        }
+        
+        .login-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+        
+        .right-slogan {
+            font-size: 18px;
+            font-weight: bold;
+            color: #2a7b8e;
+        }
+        
+        .system-title {
+            font-size: 32px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 50px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .system-title::after {
+            content: "";
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, #5BC2C7, #2a7b8e);
+            border-radius: 2px;
+        }
+        
+        .login-form {
+            flex: 1;
+        }
+        
+        .form-group {
+            margin-bottom: 30px;
+        }
+        
+        .form-label {
+            display: block;
+            font-size: 16px;
+            color: #555;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .el-input {
+            width: 100%;
+        }
+        
+        .el-input__inner {
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            padding: 12px 15px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        
+        .el-input__inner:focus {
+            border-color: #5BC2C7;
+            box-shadow: 0 0 0 2px rgba(91, 194, 199, 0.2);
+        }
+        
+        .login-btn {
+            width: 100%;
+            background: linear-gradient(to right, #5BC2C7, #2a7b8e);
+            border: none;
+            color: white;
+            padding: 15px;
+            font-size: 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+        
+        .login-btn:hover {
+            background: linear-gradient(to right, #4bb3a9, #1a6b7a);
+            box-shadow: 0 5px 15px rgba(91, 194, 199, 0.3);
+            transform: translateY(-2px);
+        }
+        
+        .footer-info {
+            margin-top: 30px;
+            text-align: center;
+            color: #999;
+            font-size: 14px;
+        }
+        
+        .footer-line {
+            height: 1px;
+            background: linear-gradient(to right, transparent, #5BC2C7, transparent);
+            margin: 20px 0;
+        }
+        
+        .tips {
+            color: #2a7b8e;
+            font-size: 16px;
+            text-align: center;
+            margin-top: 20px;
+            font-weight: 500;
+        }
+        
+        .forgot-password {
+            text-align: center;
+            margin-top: 15px;
+        }
+        
+        .forgot-password a {
+            color: #5BC2C7;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        
+        .forgot-password a:hover {
+            text-decoration: underline;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .login-container {
+                flex-direction: column;
+                max-width: 500px;
+            }
+            
+            .login-left {
+                padding: 30px;
+            }
+            
+            .dragon-placeholder {
+                width: 200px;
+                height: 200px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .login-container {
+                border-radius: 10px;
+            }
+            
+            .login-left, .login-right {
+                padding: 20px;
+            }
+            
+            .system-title {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 星空背景 -->
+    <div class="stars" id="stars"></div>
+    
+    <!-- 背景装饰元素 -->
+    <div class="bg-decoration bg-circle1"></div>
+    <div class="bg-decoration bg-circle2"></div>
+    
+    <!-- 登录主容器 -->
+    <div class="login-container">
+        <!-- 左侧区域 -->
+        <div class="login-left">
+            <div class="left-decoration"></div>
+            
+            <div class="bank-logo">
+                <div class="bank-title">浙江农信</div>
+                <div class="bank-title">龙泉农商银行</div>
+                <div class="bank-subtitle">LONGQUAN RURAL COMMERCIAL BANK</div>
+                <div class="bank-subtitle">知心银行</div>
+            </div>
+            
+            <div class="bank-slogan">知你我 见真心</div>
+            
+            <div class="dragon-container">
+                <div class="dragon-placeholder">
+                    <!-- 这里用emoji代替龙形象，实际应用中可替换为图片 -->
+                </div>
+                <div class="dragon-text">龙年吉祥 · 业绩腾飞</div>
+            </div>
+        </div>
+        
+        <!-- 右侧区域 -->
+        <div class="login-right">
+            <div class="login-header">
+                <div class="right-slogan">知你我 见真心</div>
+            </div>
+            
+            <h1 class="system-title">绩效系统</h1>
+            
+            <div class="login-form">
+                <div class="form-group">
+                    <label class="form-label">用户名</label>
+                    <div class="el-input">
+                        <input type="text" class="el-input__inner" placeholder="请输入用户名" id="username">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">密码</label>
+                    <div class="el-input">
+                        <input type="password" class="el-input__inner" placeholder="请输入密码" id="password">
+                    </div>
+                </div>
+                
+                <button class="login-btn" id="loginBtn">登录</button>
+                
+                <div class="forgot-password">
+                    <a href="#">忘记密码？</a>
+                </div>
+                
+                <div class="tips">请使用分配的绩效系统账号登录</div>
+                
+                <div class="footer-line"></div>
+                
+                <div class="footer-info">
+                    <p>© 2023 龙泉农商银行 版权所有</p>
+                    <p>如有问题，请联系信息科技部</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script src="https://unpkg.com/element-plus/dist/index.full.js"></script>
+    <script>
+        // 创建星空效果
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            const starCount = 100;
+            
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                star.classList.add('star');
+                
+                // 随机大小
+                const size = Math.random() * 3 + 1;
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+                
+                // 随机位置
+                star.style.left = `${Math.random() * 100}%`;
+                star.style.top = `${Math.random() * 100}%`;
+                
+                // 随机动画延迟
+                star.style.animationDelay = `${Math.random() * 3}s`;
+                
+                starsContainer.appendChild(star);
+            }
+        }
+        
+        // 登录功能
+        function setupLogin() {
+            const loginBtn = document.getElementById('loginBtn');
+            const usernameInput = document.getElementById('username');
+            const passwordInput = document.getElementById('password');
+            
+            loginBtn.addEventListener('click', function() {
+                const username = usernameInput.value.trim();
+                const password = passwordInput.value.trim();
+                
+                if (!username || !password) {
+                    alert('请输入用户名和密码');
+                    return;
+                }
+                
+                // 模拟登录
+                loginBtn.textContent = '登录中...';
+                loginBtn.disabled = true;
+                
+                setTimeout(() => {
+                    alert(`欢迎 ${username} 登录绩效管理系统！`);
+                    loginBtn.textContent = '登录';
+                    loginBtn.disabled = false;
+                    
+                    // 实际开发中这里应该是页面跳转
+                    // window.location.href = '/dashboard';
+                }, 1000);
+            });
+            
+            // 按回车键登录
+            passwordInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    loginBtn.click();
+                }
+            });
+        }
+        
+        // 页面加载完成后初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            createStars();
+            setupLogin();
+        });
+    </script>
+</body>
+</html>
