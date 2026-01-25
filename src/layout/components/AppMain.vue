@@ -22,6 +22,6 @@ onMounted(() => {
   overflow: hidden;
   padding: 61px 20px 20px 20px;
   box-sizing: border-box;
-  // background-color: aqua;
+  background-color: #f5f7fa;
 }
 </style>

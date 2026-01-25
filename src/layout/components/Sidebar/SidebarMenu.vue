@@ -51,4 +51,15 @@ onMounted(() => {
 })
 </script>
 
-<style lang="scss" scoped></style>
+<style lang="scss" scoped>
+:deep(.el-sub-menu) {
+  .el-sub-menu__title {
+    &:hover {
+      background-color: #2a7b8e;
+    }
+  }
+}
+:deep(.el-menu-item:hover) {
+  background-color: #2a7b8e;
+}
+</style>

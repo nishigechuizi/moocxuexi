@@ -6,7 +6,7 @@
     <!-- 左侧menu -->
     <sidebar
       class="sidebar-container"
-      :style="{ backgroundColor: variables.menuBg }"
+      :style="{ background: variables.menuBg }"
     ></sidebar>
     <div class="main-container">
       <!-- 顶部navbar -->
@@ -57,4 +57,11 @@ onMounted(() => {
 .hideSidebar .fixed-header {
   width: calc(100% - #{$hideSideBarWidth});
 }
+// :deep(.el-sub-menu) {
+//   .el-sub-menu__title {
+//     &:hover {
+//       background-color: #2a7b8e;
+//     }
+//   }
+// }
 </style>

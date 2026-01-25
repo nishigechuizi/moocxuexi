@@ -109,6 +109,26 @@ const publicRoutes = [
     component: () => import('@/views/demo/index.vue')
   },
   {
+    path: '/demo1',
+    component: () => import('@/views/demo/index1.vue')
+  },
+  {
+    path: '/performance',
+    name: 'PerformanceList',
+    component: () => import('@/views/fuzidemo/Index.vue')
+  },
+  {
+    path: '/performance/:id',
+    name: 'PerformanceDetail',
+    component: () => import('@/views/fuzidemo/Detail.vue'),
+    props: true
+  },
+  {
+    path: '/yjrenlin',
+    name: 'Yjrenlin',
+    component: () => import('@/views/yj-renlin/index.vue')
+  },
+  {
     path: '/',
     component: () => import('@/layout/index.vue'),
     redirect: '/profile',

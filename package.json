@@ -12,6 +12,7 @@
     "axios": "^1.13.2",
     "core-js": "^3.8.3",
     "element-plus": "^2.4.4",
+    "iconv-lite": "^0.4.24",
     "md5": "^2.3.0",
     "path-browserify": "^1.0.1",
     "vue": "^3.2.13",

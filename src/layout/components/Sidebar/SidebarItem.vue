@@ -24,4 +24,6 @@ defineProps({
 // 导入Vue相关
 </script>
 
-<style lang="scss" scoped></style>
+<style lang="scss" scoped>
+
+</style>

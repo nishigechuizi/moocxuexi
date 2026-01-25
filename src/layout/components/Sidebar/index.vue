@@ -1,6 +1,9 @@
 <template>
   <div class="">
-    <h1>占位</h1>
+    <!-- <h1>占位</h1> -->
+    <div>
+      <img style="width: 210px" src="../../../assets/标准色.png" />
+    </div>
     <el-scrollbar>
       <sidebar-menu></sidebar-menu>
     </el-scrollbar>

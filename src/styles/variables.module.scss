@@ -1,13 +1,20 @@
 // sidebar
-$menuText: #bfcbd9;
-$menuActiveText: #ffffff;
+// $menuText: #bfcbd9;
+// $menuActiveText: #ffffff;
+// $subMenuActiveText: #f4f4f5;
+$menuText: #ffffff;
+$menuActiveText: #054334;
 $subMenuActiveText: #f4f4f5;
 
-$menuBg: #304156;
-$menuHover: #263445;
+// $menuBg: #304156;
+// $menuHover: #263445;
+$menuBg: linear-gradient(135deg, #1a6b7a 0%, #4bb3a9 100%);
+$menuHover: #155a68;
 
-$subMenuBg: #1f2d3d;
-$subMenuHover: #001528;
+// $subMenuBg: #1f2d3d;
+// $subMenuHover: #001528;
+$subMenuBg: #4bb3a9;
+$subMenuHover: #5bc2c7;
 
 $sideBarWidth: 210px;
 $hideSideBarWidth: 54px;
